@@ -1,0 +1,169 @@
+{
+  "atlases": [
+    {
+      "name": "spring",
+      "file": "art/spring_sheet.png",
+      "cellWidth": 256,
+      "cellHeight": 256,
+      "columns": 2,
+      "rows": 2,
+      "margin": 0,
+      "spacing": 0
+    }
+  ],
+  "items": [
+    {
+      "id": "1001",
+      "name": "绣球花丛",
+      "price": 40,
+      "baseItem": "Bush",
+      "sprite": "art/hydrangea_bush.png",
+      "icon": "art/hydrangea_bush_icon.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 3,
+      "type": "Plant"
+    },
+    {
+      "id": "1002",
+      "name": "草莓大福坐垫",
+      "price": 65,
+      "baseItem": "WatermelonCushion",
+      "sprite": "art/strawberry_daifuku.png",
+      "icon": "art/strawberry_daifuku_icon.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 2,
+      "type": "Item"
+    },
+    {
+      "id": "1003",
+      "name": "月亮石灯笼",
+      "price": 150,
+      "baseItem": "StoneGardenLantern",
+      "sprite": "art/moon_lantern.png",
+      "icon": "art/moon_lantern_icon.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 2,
+      "light": true,
+      "type": "Item"
+    },
+    {
+      "id": "1004",
+      "name": "向日葵花丛",
+      "price": 45,
+      "baseItem": "Bush",
+      "atlas": "spring",
+      "cell": 0,
+      "scale": 1.15,
+      "spriteMode": "main",
+      "shopQuantity": 3,
+      "type": "Plant",
+      "sfx": "sounds/pop.wav",
+      "sfxVolume": 0.8
+    },
+    {
+      "id": "1005",
+      "name": "招财猫摆件",
+      "price": 180,
+      "baseItem": "StoneGardenLantern",
+      "atlas": "spring",
+      "cell": 1,
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 1,
+      "light": true,
+      "type": "Item",
+      "sfx": "sounds/coin.wav",
+      "sfxVolume": 0.9
+    },
+    {
+      "id": "1006",
+      "name": "樱花树",
+      "price": 220,
+      "baseItem": "CherryBlossomTree",
+      "sprite": "art/sakura_tree.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 1,
+      "type": "Plant"
+    },
+    {
+      "id": "1007",
+      "name": "樱花灯笼柱",
+      "price": 120,
+      "baseItem": "StoneGardenLantern",
+      "sprite": "art/lantern_sakura.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 2,
+      "light": true,
+      "type": "Item"
+    },
+    {
+      "id": "1008",
+      "name": "红灯笼柱",
+      "price": 120,
+      "baseItem": "StoneGardenLantern",
+      "sprite": "art/lantern_red.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 2,
+      "light": true,
+      "type": "Item"
+    },
+    {
+      "id": "1009",
+      "name": "樱花木栅栏",
+      "price": 30,
+      "baseItem": "WoodenFence",
+      "sprite": "art/fence_sakura.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 3,
+      "type": "Item",
+      "bunRunObstacle": false
+    },
+    {
+      "id": "1010",
+      "name": "石墙",
+      "price": 35,
+      "baseItem": "WoodenFence",
+      "sprite": "art/fence_stone.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 3,
+      "type": "Item",
+      "bunRunObstacle": false
+    },
+    {
+      "id": "1011",
+      "name": "藤蔓栅栏",
+      "price": 35,
+      "baseItem": "WoodenFence",
+      "sprite": "art/fence_vine.png",
+      "scale": 1.0,
+      "spriteMode": "main",
+      "shopQuantity": 3,
+      "type": "Item",
+      "bunRunObstacle": false
+    }
+  ],
+  "buns": [
+    {
+      "id": "1000",
+      "name": "SKY",
+      "baseBun": "Mochi",
+      "hueShift": 168,
+      "saturation": 1.0,
+      "saturationFloor": 0.45,
+      "brightness": 0.96,
+      "recolorMode": "fur",
+      "hueTolerance": 0.09,
+      "keepOutline": true,
+      "personality": ""
+    }
+  ],
+  "renameBuns": []
+}

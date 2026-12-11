@@ -1,0 +1,18 @@
+# 构建产物与反编译/备份目录（都不进版本库）
+bin/
+obj/
+dist/
+staging/
+dump/
+decomp/
+backup/
+*.dll
+*.pdb
+*.bak
+LogOutput.log
+manifest.json.bak
+
+# 编辑器/系统
+.vs/
+.idea/
+Thumbs.db
