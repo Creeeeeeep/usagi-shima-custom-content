@@ -148,12 +148,24 @@
       "shopQuantity": 3,
       "type": "Item",
       "bunRunObstacle": false
+    },
+    {
+      "id": "1012",
+      "name": "初音未来立牌",
+      "price": 200,
+      "baseItem": "WatermelonCushion",
+      "sprite": "art/miku_card.png",
+      "scale": 2.6,
+      "spriteMode": "main",
+      "shopQuantity": 1,
+      "type": "Item",
+      "pivotY": 0.22
     }
   ],
   "buns": [
     {
       "id": "1000",
-      "name": "SKY",
+      "name": "WY",
       "baseBun": "Mochi",
       "hueShift": 168,
       "saturation": 1.0,

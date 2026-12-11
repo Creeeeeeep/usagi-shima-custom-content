@@ -12,9 +12,9 @@
 
 | 类型 | 内容 |
 | --- | --- |
-| 兔子 | **SKY**（用 Mochi 改色成的天蓝色兔子，图鉴里也有条目） |
+| 兔子 | **WY**（用 Mochi 改色成的天蓝色兔子，图鉴里也有条目） |
 | 植物 | 绣球花丛、向日葵花丛（图集导入）、**樱花树** |
-| 摆件 | 草莓大福坐垫、月亮石灯笼、招财猫摆件（图集导入 + 发光）、**樱花灯笼柱**、**红灯笼柱** |
+| 摆件 | 草莓大福坐垫、月亮石灯笼、招财猫摆件（图集导入 + 发光）、**樱花灯笼柱**、**红灯笼柱**、**初音未来立牌**（自带青色光晕） |
 | 栅栏 | **樱花木栅栏**、**石墙**、**藤蔓栅栏** |
 | 音效 | 向日葵取出时有 `pop`、招财猫取出时有 `coin` |
 
@@ -28,7 +28,7 @@
 3. 启动游戏，看 `BepInEx\LogOutput.log` 应该出现：
 
 ```
-[CustomContent] + 兔子 SKY (id=1000, base=Mochi, hue=168, sat=1.00, mode=fur, 毛色基准=1 个, 头像帧=1, 身体帧=1, 图鉴帧=4)
+[CustomContent] + 兔子 WY (id=1000, base=Mochi, hue=168, sat=1.00, mode=fur, 毛色基准=1 个, 头像帧=1, 身体帧=1, 图鉴帧=4)
 ```
 
 4. 游戏内：
@@ -90,7 +90,7 @@
 
   "buns": [
     {
-      "id": "1000", "name": "SKY", "baseBun": "Mochi",
+      "id": "1000", "name": "WY", "baseBun": "Mochi",
       "hueShift": 168, "saturation": 1.0, "saturationFloor": 0.45,
       "brightness": 0.96, "recolorMode": "fur", "hueTolerance": 0.09,
       "keepOutline": true, "personality": ""
@@ -155,8 +155,8 @@
 | `keepOutline` | | 默认 `true`：深色描边（深棕红）保持原色，不会被染成蓝绿色。想连描边一起染就写 `false`。 |
 | `personality` | | 性格 key 后缀，留空继承 `baseBun`。 |
 
-> 名字规则：`name` 写什么就显示什么，建议全大写（如 `SKY`），不要带空格。插件会自动搞定
-> `BUN_SKY` 这类 key；有些界面用 `bunType.ToString()` 拼成 `BUN_1000`，也会兜底回同一个名字。
+> 名字规则：`name` 写什么就显示什么，建议全大写（如 `WY`），不要带空格。插件会自动搞定
+> `BUN_WY` 这类 key；有些界面用 `bunType.ToString()` 拼成 `BUN_1000`，也会兜底回同一个名字。
 
 ---
 
@@ -173,7 +173,7 @@
 4. **兔兔集（图鉴）里的动画**：详情页是 `AnimationComponent.PlayAnimation(bunData.BunName)` 按名字找预烘焙动画，
    自定义兔子没有这条动画，插件在 `PlayAnimation` 前缀里用 `avatarSpecialAnimation` 现补一个同名动画，所以图鉴里也会动。
 5. 存档修复 `DebugSaveUtilities.IsRealBunType` 用 `Enum.IsDefined` 判定合法兔子，自定义 ID 不在枚举里会被当脏数据丢掉（好感度清零），所以打了 prefix 放行。
-6. 名字：`Localization.Text` 的 postfix 兜底 `BUN_SKY` 和 `BUN_1000` 两种 key，界面永远显示 `name` 字段的原文；`Localization.Load` 时还会把 key 注入本地化表，切语言也不会变回 key。
+6. 名字：`Localization.Text` 的 postfix 兜底 `BUN_WY` 和 `BUN_1000` 两种 key，界面永远显示 `name` 字段的原文；`Localization.Load` 时还会把 key 注入本地化表，切语言也不会变回 key。
 
 ### 挑 base 和调色
 
@@ -212,7 +212,7 @@
 | `SpriteUtilities.LoadSprites` | prefix | 兔子贴图重定向 + 改色 |
 | `SpriteUtilities.LoadVisibleSprites` | prefix | 跑步小游戏贴图同上 |
 | `AnimationComponent.PlayAnimation(string)` | prefix | 图鉴详情页按需补自定义兔子的专属动画 |
-| `Localization.Text(string, bool)` | postfix | 名字兜底（`BUN_SKY` / `BUN_1000` → `SKY`） |
+| `Localization.Text(string, bool)` | postfix | 名字兜底（`BUN_WY` / `BUN_1000` → `WY`） |
 | `Localization.Load` | postfix | 注入 `BUN_<名字>` |
 
 ---
@@ -265,7 +265,7 @@ python tools/preview_recolor.py <dump 目录> out.png Mochi   # 离线预览改�
 
 - **改色不是重画**：只做 HSV 变换，花纹/斑点/眼睛高光都保留原版形状；想加斑点得走图集替换 `BunData` 帧（后续可做）。
 - **动画沿用 base 兔子**：自定义兔子不会新增动画，base 没有的动画它也没有。
-- **成就**：`BunWhisperer`（所有兔子都到挚友）会把自定义兔子算进去，等于要求也把 SKY 刷满好感。
+- **成就**：`BunWhisperer`（所有兔子都到挚友）会把自定义兔子算进去，等于要求也把 WY 刷满好感。
 - **多层建筑**（`CozyHouse` 等）默认只换主贴图，其它图层保留原版；`spriteMode=all` 会让所有图层共用一张图，通常不好看。
 - **帽子**（`Hat`）需要 `HatComponent` 和 Mako 展示逻辑，未专门适配。
 - 碰撞体沿用 `baseItem`，贴图比原版大很多时调 `scale` 或换更接近的 base。

@@ -270,7 +270,7 @@ namespace UsagiShima.CustomItems
 
     /// <summary>
     /// 名字兜底：图鉴/通知都走 Localization.Text("BUN_XXX")，
-    /// 表里没有这个 key 时会原样返回 key（界面就显示成 BUN_SKY），这里直接给出正确名字。
+    /// 表里没有这个 key 时会原样返回 key（界面就显示成 BUN_WY），这里直接给出正确名字。
     /// </summary>
     [HarmonyPatch(typeof(Localization), "Text", new Type[] { typeof(string), typeof(bool) })]
     internal static class PatchLocalizationText
