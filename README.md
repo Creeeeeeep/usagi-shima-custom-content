@@ -20,18 +20,29 @@
 
 ---
 
-## 1. 安装
+## 1. 从源码构建和安装
 
-1. 安装 **BepInEx 5.4.23.x x64**（Mono 版）：把 `winhttp.dll`、`doorstop_config.ini`、`BepInEx/` 放到游戏根目录
-   （例如 `D:\steam\steamapps\common\Usagi Shima Bunny Island`）。
-2. 把 `UsagiShima.CustomItems` 整个文件夹复制到 `...\BepInEx\plugins\UsagiShima.CustomItems\`。
-3. 启动游戏，看 `BepInEx\LogOutput.log` 应该出现：
+> **先退出游戏并备份存档。** 未安装插件时加载含自定义条目的存档，游戏可能丢弃这些条目。卸载前先处理自定义物品和兔子，并保留一份卸载前的备份。
+
+下载的源码需要先编译。若已有包含 DLL、清单和素材的完整插件目录，准备好 BepInEx 后可直接跳到第 3 步。
+
+1. 在 Windows 上安装 .NET SDK 6+，将 **BepInEx 5.4.23.x x64（Mono）** 安装到游戏根目录。确认该目录下有 `BepInEx\core` 和 `Usagi Shima_Data\Managed`。
+2. 在仓库根目录打开 PowerShell，按实际安装位置修改第一行。默认仅构建到 `dist`，不会写入游戏目录。
+
+   ```powershell
+   $gameDir = "D:\SteamLibrary\steamapps\common\Usagi Shima Bunny Island"
+   .\build.ps1 -GameDir $gameDir
+   ```
+
+3. 将 `dist\UsagiShima.CustomItems` 整个文件夹复制到游戏的 `BepInEx\plugins\` 下。检查 `UsagiShima.CustomItems.dll`、`manifest.json`、`art\` 和 `sounds\` 是否位于同一层，避免多套一层目录。
+4. 启动游戏，在 `BepInEx\LogOutput.log` 中查找以下注册记录。
 
 ```
 [CustomContent] + 兔子 WY (id=1000, base=Mochi, hue=168, sat=1.00, mode=fur, 毛色基准=1 个, 头像帧=1, 身体帧=1, 图鉴帧=4)
 ```
 
-4. 游戏内：
+### 游戏内快捷键
+
    - **F5**：直接打开 `inbox` 文件夹（放素材的地方）
    - **F7**：打开「添加物品」面板（见下节），这是最省事的加物品方式
    - **F6**：把面板里当前选中的素材直接加到背包
@@ -217,21 +228,15 @@
 
 ---
 
-## 5. 构建
+## 5. 构建细节
 
-环境：.NET SDK 6+（只用其中的 `csc`），BepInEx 已装到游戏目录。
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-# 编译并直接部署：
-powershell -ExecutionPolicy Bypass -File .\build.ps1 -Deploy
-```
+[构建脚本](build.ps1) 接受 `-GameDir` 指定安装目录。如果已经完成备份，希望在编译成功后直接复制到插件目录，可在第 1 节命令后添加 `-Deploy`。这会覆盖同名文件，请先保存自己修改过的清单和素材。
 
 `build.ps1` 用 `csc` 直接编译 `src/*.cs`，引用游戏 `Managed` 里的
 `Assembly-CSharp.dll` / `Assembly-CSharp-firstpass.dll` / UnityEngine 各模块 / `Newtonsoft.Json.dll`，
 以及 `BepInEx\core` 的 `BepInEx.dll`、`0Harmony.dll`。
 
-> 不用 `dotnet build`：本机 NuGet 不通，直接调 `csc` 引用游戏自带程序集最省事，产物与 Unity Mono 完全匹配。
+如果脚本提示缺少程序集，先核对游戏路径和 BepInEx 版本。游戏更新后应重新构建并检查启动日志。
 
 示例素材生成脚本（Pillow / wave）：
 
